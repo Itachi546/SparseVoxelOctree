@@ -1,7 +1,7 @@
 #version 460
 
 layout(location = 0) out vec4 fragColor;
-
+/*
 layout(std430, binding = 0) readonly buffer NodeBuffer { uint nodePools[]; };
 layout(std430, binding = 1) readonly buffer BrickBuffer { uint brickPools[]; };
 
@@ -248,27 +248,27 @@ RayHit Trace(vec3 r0, vec3 rd) {
          * if we are currently at 10 and stepMask is 10
          *  Conclusion: Invalid because we have already taken a step in Y-Axis
          */
+/*
+if ((idx & stepMask) != 0) {
+    // Pop operation
+    if (!stack_empty()) {
+        StackData stackData = stack_pop();
+        p = stackData.position;
+        firstSibling = stackData.firstSibling;
+        t.y = stackData.tMax;
+        idx = stackData.idx;
+        currentSize = stackData.size;
+    } else
+        currentSize = currentSize * 2.0f;
+    processChild = false;
+}
 
-        if ((idx & stepMask) != 0) {
-            // Pop operation
-            if (!stack_empty()) {
-                StackData stackData = stack_pop();
-                p = stackData.position;
-                firstSibling = stackData.firstSibling;
-                t.y = stackData.tMax;
-                idx = stackData.idx;
-                currentSize = stackData.size;
-            } else
-                currentSize = currentSize * 2.0f;
-            processChild = false;
-        }
+if (currentSize > octreeSize)
+    break;
+}
 
-        if (currentSize > octreeSize)
-            break;
-    }
-
-    rayHit.iteration += i;
-    return rayHit;
+rayHit.iteration += i;
+return rayHit;
 }
 
 vec3 ACES(vec3 x) {
@@ -312,4 +312,9 @@ void main() {
     float iter = hit.iteration / 200.0f;
     fragColor = vec4(vec3(iter), 1.0);
 #endif
+}
+*/
+
+void main() {
+    fragColor = vec4(1.0f);
 }
