@@ -7,7 +7,7 @@
 
 layout(location = 0) out vec3 vWorldPos;
 layout(location = 1) out vec2 vUV;
-layout(location = 2) out flat uint vDrawId;
+layout(location = 2) out flat uint vDrawID;
 
 void main() {
     MeshDrawCommand drawCommand = drawCommands[gl_DrawID];
@@ -21,6 +21,6 @@ void main() {
     gl_Position = worldPos;
 
     vWorldPos = worldPos.xyz;
-    vUV = vec2(vertex.tu, 1.0f - vertex.tv);
-    vDrawId = drawCommand.drawId;
+    vUV = vec2(vertex.tu, vertex.tv);
+    vDrawID = drawCommand.drawId;
 }
